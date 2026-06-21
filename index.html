@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mathematical Cryptography | Multiplicative & Affine</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <div class="inner">
+            <span class="logo" onclick="showPage('home')">Mathematical Cryptography</span>
+            <nav>
+                <button id="nav-home" class="nav active" onclick="showPage('home')">Home</button>
+                <button id="nav-multi" class="nav" onclick="showPage('multi')">Multiplicative Cipher</button>
+                <button id="nav-affine" class="nav" onclick="showPage('affine')">Affine Cipher</button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="page-home" class="page active">
+        <div class="container">
+            <section class="hero">
+                <div class="hero-text">
+                    <p class="label">Interactive Learning Guide</p>
+                    <h1>Mathematical Ciphers</h1>
+                    <p class="sub">A structured reference covering two foundational arithmetic encryption techniques — the Multiplicative Cipher and its extended version, the Affine Cipher. Study the mathematical theory and test the algorithms interactively.</p>
+                    <div class="row gap">
+                        <button class="btn" onclick="showPage('multi')">Multiplicative Cipher</button>
+                        <button class="btn ghost" onclick="showPage('affine')">Affine Cipher</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <p class="label">Overview</p>
+                <h2>Modular Arithmetic in Cryptography</h2>
+                <div class="pillars">
+                    <div class="pillar">
+                        <span class="pillar-icon">&times;</span>
+                        <strong>Multiplication</strong>
+                        <small>Scaling the alphabet index by a coprime multiplier.</small>
+                    </div>
+                    <div class="pillar">
+                        <span class="pillar-icon">+</span>
+                        <strong>Addition (Shift)</strong>
+                        <small>Shifting the result to further obscure the original letter.</small>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <p class="label">Comparison</p>
+                <h2>Side-by-Side Overview</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Feature</th><th>Multiplicative Cipher</th><th>Affine Cipher</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Type</td><td>Substitution</td><td>Substitution</td></tr>
+                            <tr><td>Formula</td><td>E(x) = (a * x) mod 26</td><td>E(x) = (a * x + b) mod 26</td></tr>
+                            <tr><td>Key Space</td><td>12 possible keys (coprimes)</td><td>312 possible keys (12 * 26)</td></tr>
+                            <tr><td>Complexity</td><td>Low</td><td>Low-Medium</td></tr>
+                            <tr><td>Vulnerability</td><td>Frequency Analysis</td><td>Frequency Analysis</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <main id="page-multi" class="page">
+        <div class="page-banner">
+            <div class="container">
+                <span class="label">Substitution Cipher</span>
+                <h1>Multiplicative Cipher</h1>
+                <p>Encrypt messages by multiplying the numerical value of each letter.</p>
+            </div>
+        </div>
+
+        <div class="container page-body">
+            <section class="section">
+                <h2 class="sec-title">Introduction</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>What is it?</h4>
+                        <p>A cipher where the plaintext letter index (0-25) is multiplied by a secret key 'a', and then reduced modulo 26.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>The Coprime Rule</h4>
+                        <p>The key 'a' must be <strong>coprime to 26</strong> (they share no common factors other than 1). If 'a' is even or 13, multiple letters will encrypt to the same character, permanently destroying the data.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="sec-title">Interactive Tool</h2>
+                <div class="tool-box">
+                    <div class="tool-inputs">
+                        <div class="field">
+                            <label>Plaintext / Ciphertext</label>
+                            <input type="text" id="multi-text" placeholder="Enter your message" />
+                        </div>
+                        <div class="field">
+                            <label>Key 'a' (Multiplier)</label>
+                            <select id="multi-key-a" style="padding: 12px; border-radius: 4px; background: #0f172a; color: white; border: 1px solid #334155;">
+                                <option value="1">1</option><option value="3">3</option><option value="5" selected>5</option>
+                                <option value="7">7</option><option value="9">9</option><option value="11">11</option>
+                                <option value="15">15</option><option value="17">17</option><option value="19">19</option>
+                                <option value="21">21</option><option value="23">23</option><option value="25">25</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row gap">
+                        <button class="btn" onclick="runMulti(false)">Encrypt</button>
+                        <button class="btn ghost" onclick="runMulti(true)">Decrypt</button>
+                    </div>
+                    <div class="field" style="margin-top: 20px;">
+                        <label>Result:</label>
+                        <textarea id="multi-result" rows="2" readonly style="width: 100%; padding: 10px;"></textarea>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <main id="page-affine" class="page">
+        <div class="page-banner page-banner--rf">
+            <div class="container">
+                <span class="label">Substitution Cipher</span>
+                <h1>Affine Cipher</h1>
+                <p>A hybrid algorithm combining multiplication and shifting.</p>
+            </div>
+        </div>
+
+        <div class="container page-body">
+            <section class="section">
+                <h2 class="sec-title">Introduction</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>What is it?</h4>
+                        <p>The Affine cipher applies a mathematical linear function to each letter. It is a combination of the Multiplicative cipher and the Caesar cipher.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>The Formula</h4>
+                        <p><strong>E(x) = (ax + b) mod 26</strong>. First, the letter 'x' is multiplied by key 'a'. Then, it is shifted by key 'b'.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="sec-title">Interactive Tool</h2>
+                <div class="tool-box">
+                    <div class="tool-inputs" style="flex-wrap: wrap;">
+                        <div class="field" style="min-width: 100%; margin-bottom: 15px;">
+                            <label>Plaintext / Ciphertext</label>
+                            <input type="text" id="affine-text" placeholder="Enter your message" />
+                        </div>
+                        <div class="field">
+                            <label>Key 'a' (Multiplier)</label>
+                            <select id="affine-key-a" style="padding: 12px; border-radius: 4px; background: #0f172a; color: white; border: 1px solid #334155;">
+                                <option value="1">1</option><option value="3">3</option><option value="5" selected>5</option>
+                                <option value="7">7</option><option value="9">9</option><option value="11">11</option>
+                                <option value="15">15</option><option value="17">17</option><option value="19">19</option>
+                                <option value="21">21</option><option value="23">23</option><option value="25">25</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Key 'b' (Shift)</label>
+                            <input type="number" id="affine-key-b" value="8" min="0" max="25" />
+                        </div>
+                    </div>
+                    <div class="row gap">
+                        <button class="btn" onclick="runAffine(false)">Encrypt</button>
+                        <button class="btn ghost" onclick="runAffine(true)">Decrypt</button>
+                    </div>
+                    <div class="field" style="margin-top: 20px;">
+                        <label>Result:</label>
+                        <textarea id="affine-result" rows="2" readonly style="width: 100%; padding: 10px;"></textarea>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
